@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бахтиёр Фарходзод | Персональный сайт</title>
+    <style>
+        /* Все стили остаются такими же как в предыдущем коде */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            transition: var(--transition);
+            padding: 20px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .light-theme {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-theme {
+            --bg-primary: #1a202c;
+            --bg-secondary: #2d3748;
+            --text-primary: #f7fafc;
+            --text-secondary: #e2e8f0;
+            --accent: #63b3ed;
+            --accent-hover: #4299e1;
+            --border: #4a5568;
+            --card-bg: #2d3748;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .theme-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .greeting {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .current-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .section {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .hobbies-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .hobby-item {
+            background: var(--bg-secondary);
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .hobby-item:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .input {
+            flex: 1;
+            padding: 0.6rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .contacts {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .contact-label {
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <div class="container">
+        <header class="header">
+            <div class="theme-controls">
+                <button id="themeToggle" class="theme-btn">🌙 Тёмная тема</button>
+            </div>
+            <div class="profile-header">
+                <!-- ВАША ФОТОГРАФИЯ ЗДЕСЬ -->
+                <img src="5467608061070933181.jpg" alt="Бахтиёр Фарходзод" class="profile-photo" id="profilePhoto">
+                
+                <div class="profile-info">
+                    <h1>Бахтиёр Фарходзод</h1>
+                    <h2 id="greeting" class="greeting">Добро пожаловать!</h2>
+                    <p class="current-date" id="currentDate"></p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="section">
+                <h3>О себе</h3>
+                <div class="about-content" id="about"></div>
+            </section>
+
+            <section class="section">
+                <h3>Мои увлечения</h3>
+                <ul class="hobbies-list" id="hobbyList"></ul>
+                <button id="removeHobbyBtn" class="btn btn-secondary">Удалить последнее увлечение</button>
+            </section>
+
+            <section class="section">
+                <h3>Давайте познакомимся!</h3>
+                <div class="interactive-section">
+                    <div class="input-group">
+                        <input type="text" id="userNameInput" placeholder="Введите ваше имя" class="input">
+                        <button id="saveNameBtn" class="btn btn-primary">Сохранить</button>
+                    </div>
+                    <div class="last-visit" id="lastVisit"></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3>Контакты</h3>
+                <div class="contacts" id="contacts"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Бахтиёр Фарходзод. Все права защищены.</p>
+            <p id="footerDate"></p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript код остается таким же как в предыдущем примере
+        const profile = {
+            firstName: "Бахтиёр",
+            lastName: "Фарходзод",
+            birthDate: "2004-05-04",
+            birthPlace: "село Хистеварз, Таджикистан",
+            currentCity: "Москва",
+            education: "Университет Синергия, факультет информационных технологий",
+            job: "Менеджер в Бургер Кинг",
+            bio: "Студент и начинающий разработчик, увлекаюсь современными технологиями и веб-разработкой."
+        };
+
+        const hobbies = [
+            "Программирование - Изучаю JavaScript, Python и фреймворки",
+            "Спорт - Люблю футбол и тренажерный зал", 
+            "Чтение - Техническая литература и научная фантастика",
+            "Путешествия - Изучаю новые города и культуры",
+            "Фотография - Люблю снимать природу и архитектуру"
+        ];
+
+        const contacts = [
+            { type: "WhatsApp", value: "+79969906475" },
+            { type: "Telegram", value: "@farhodzod_04" },
+            { type: "Email", value: "bfarkhodzod@mail.ru" }
+        ];
+
+        class Person {
+            constructor(firstName, lastName, birthDate, city) {
+                this.firstName = firstName;
+                this.lastName = lastName;
+                this.birthDate = new Date(birthDate);
+                this.city = city;
+            }
+
+            getAge() {
+                const today = new Date();
+                let age = today.getFullYear() - this.birthDate.getFullYear();
+                const monthDiff = today.getMonth() - this.birthDate.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < this.birthDate.getDate())) {
+                    age--;
+                }
+                
+                return age;
+            }
+
+            getFullName() {
+                return `${this.firstName} ${this.lastName}`;
+            }
+        }
+
+        const me = new Person("Бахтиёр", "Фарходзод", "2004-05-04", "Москва");
+
+        function getGreetingMessage() {
+            const hour = new Date().getHours();
+            if (hour < 12) return "Доброе утро";
+            if (hour < 18) return "Добрый день";
+            return "Добрый вечер";
+        }
+
+        function formatDate(date) {
+            return date.toLocaleDateString('ru-RU', {
+                day: 'numeric',
+                month: 'long', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function saveToLocalStorage(key, value) {
+            localStorage.setItem(key, value);
+        }
+
+        function getFromLocalStorage(key) {
+            return localStorage.getItem(key);
+        }
+
+        function updateGreeting() {
+            const greeting = getGreetingMessage();
+            const savedName = getFromLocalStorage('userName');
+            const greetingElement = document.getElementById('greeting');
+            
+            if (savedName) {
+                greetingElement.textContent = `${greeting}, ${savedName}!`;
+            } else {
+                greetingElement.textContent = `${greeting}, посетитель!`;
+            }
+        }
+
+        function updateDate() {
+            const now = new Date();
+            document.getElementById('currentDate').textContent = formatDate(now);
+            document.getElementById('footerDate').textContent = `Сегодня: ${formatDate(now)}`;
+        }
+
+        function fillAboutSection() {
+            const aboutElement = document.getElementById('about');
+            const age = me.getAge();
+            
+            aboutElement.innerHTML = `
+                <p><strong>Имя:</strong> ${me.getFullName()}</p>
+                <p><strong>Возраст:</strong> ${age} года</p>
+                <p><strong>Место рождения:</strong> ${profile.birthPlace}</p>
+                <p><strong>Город:</strong> ${profile.currentCity}</p>
+                <p><strong>Образование:</strong> ${profile.education}</p>
+                <p><strong>Работа:</strong> ${profile.job}</p>
+                <p><strong>О себе:</strong> ${profile.bio}</p>
+            `;
+        }
+
+        function fillHobbiesList() {
+            const hobbiesList = document.getElementById('hobbyList');
+            
+            hobbies.forEach((hobby) => {
+                const li = document.createElement('li');
+                li.className = 'hobby-item';
+                li.textContent = hobby;
+                hobbiesList.appendChild(li);
+            });
+        }
+
+        function fillContacts() {
+            const contactsElement = document.getElementById('contacts');
+            
+            contacts.forEach(contact => {
+                const contactDiv = document.createElement('div');
+                contactDiv.className = 'contact-item';
+                contactDiv.innerHTML = `
+                    <div class="contact-label">${contact.type}</div>
+                    <div class="contact-value">${contact.value}</div>
+                `;
+                contactsElement.appendChild(contactDiv);
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('saveNameBtn').addEventListener('click', function() {
+                const userNameInput = document.getElementById('userNameInput');
+                const userName = userNameInput.value.trim();
+                
+                if (userName) {
+                    saveToLocalStorage('userName', userName);
+                    updateGreeting();
+                    userNameInput.value = '';
+                    alert(`Имя "${userName}" сохранено!`);
+                } else {
+                    alert('Пожалуйста, введите ваше имя');
+                }
+            });
+
+            document.getElementById('themeToggle').addEventListener('click', function() {
+                const body = document.body;
+                
+                if (body.classList.contains('light-theme')) {
+                    body.classList.remove('light-theme');
+                    body.classList.add('dark-theme');
+                    this.textContent = '☀️ Светлая тема';
+                    saveToLocalStorage('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-theme');
+                    body.classList.add('light-theme');
+                    this.textContent = '🌙 Тёмная тема';
+                    saveToLocalStorage('theme', 'light');
+                }
+            });
+
+            document.getElementById('removeHobbyBtn').addEventListener('click', function() {
+                const hobbiesList = document.getElementById('hobbyList');
+                const lastHobby = hobbiesList.lastElementChild;
+                
+                if (lastHobby) {
+                    hobbiesList.removeChild(lastHobby);
+                    alert('Увлечение удалено');
+                } else {
+                    alert('Больше нет увлечений для удаления');
+                }
+            });
+
+            document.getElementById('userNameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('saveNameBtn').click();
+                }
+            });
+
+            // Эффекты для фото
+            const photo = document.getElementById('profilePhoto');
+            photo.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.1)';
+            });
+            photo.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+        }
+
+        function restoreSavedData() {
+            const savedTheme = getFromLocalStorage('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.body.classList.remove('light-theme');
+                document.getElementById('themeToggle').textContent = '☀️ Светлая тема';
+            }
+
+            const savedName = getFromLocalStorage('userName');
+            if (savedName) {
+                document.getElementById('userNameInput').value = savedName;
+            }
+        }
+
+        function init() {
+            updateGreeting();
+            updateDate();
+            fillAboutSection();
+            fillHobbiesList();
+            fillContacts();
+            restoreSavedData();
+            setupEventListeners();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
